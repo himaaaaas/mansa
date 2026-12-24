@@ -1,5 +1,5 @@
 // Pages you have opened keep working offline. Same-origin files only.
-const C = 'mansa-v1'
+const C = 'mansa-v2'
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => clients.claim())))
 self.addEventListener('fetch', e => {
